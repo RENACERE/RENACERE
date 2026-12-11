@@ -1,0 +1,788 @@
+
+main{
+    margin-left: 100px;
+    padding: 10px;
+    text-decoration: none;
+    margin-right: 100px;
+}
+
+header{
+    background-color: #F1F0EA;
+    padding: 10px;
+    text-decoration: none;
+    margin-right: 100px;
+    margin-left: 100px;
+}
+
+/* ENCABEZADO */
+.encabezado {
+    width: 100%;
+    background-color: #F1F0EA;
+}
+
+/* BARRA PRINCIPAL */
+.barra-principal {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background-color: #F1F0EA;
+}
+
+/* LOGO */
+.logo img {
+    width: 140px;
+    height: 80px;
+    display: block;
+}
+
+/* BARRA DE BÚSQUEDA */
+  
+
+.buscador {
+    width: 1000px;
+    margin: 30px auto 0;
+    margin-bottom: 30px;
+}
+
+.buscador .form-control {
+    border: 1px solid black;
+    height: 30px;
+    border-radius: 30px 0 0 30px;
+    padding: 5px 15px;
+    font-family: "Forum", serif;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+.buscador .btn {
+    border: 1px solid black;
+    border-radius: 0 20px 20px 0;
+    height: 30px;
+    padding: 5px 15px;
+}
+
+.buscador .btn:hover {
+    background-color: black;
+    color: rgb(213, 213, 213);
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    margin: 0;
+    width: 100%;
+    background-color: #F1F0EA;
+}
+
+
+
+/* ICONOS */
+.iconos {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.iconos a {
+    color: #222;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.iconos a:hover {
+    color: #D21E8A;
+}
+
+
+
+
+h1{
+    color:black;
+  font-family: "Gilda Display", serif;
+  font-weight: 100;
+  font-size: 54px;
+  
+
+}
+ul{
+    color:black;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  letter-spacing: 1px;
+
+}
+h2{
+    color:black;
+  font-family: "Gilda Display", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 54px;
+
+}
+h3{
+     color:black;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  letter-spacing: 1px;
+
+}
+
+h4{
+     color:black;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  letter-spacing: 1px;
+
+}
+
+h5{
+     color:black;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px;
+  letter-spacing: 1px;
+}
+
+h6{
+     color:black;
+  text-decoration: none;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  letter-spacing: 1px;
+
+}
+
+h7{
+     color:black;
+  text-decoration: none;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 27px;
+  letter-spacing: 1px;
+
+}
+ol{
+    color:black;
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  letter-spacing: 1px;
+
+}
+
+
+
+/* BOTÓN DE LAS TRES RAYITAS */
+.boton-menu {
+    border: none;
+    background: transparent;
+    padding: 5px;
+}
+
+.boton-menu i {
+    font-size: 35px;
+    color: #000000;
+}
+
+.boton-menu:hover i {
+    color: #D21E8A;
+}
+
+/* MENÚ LATERAL */
+#menuCategorias {
+    background-color: #F1F0EA;
+    width: 300px !important;
+}
+
+/* TÍTULO DEL MENÚ */
+#menuCategorias .offcanvas-title {
+    font-family: 'Gilda Display', serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #000000;
+}
+
+/* ENLACES DE CATEGORÍAS */
+.categoria-menu {
+    display: block;
+    text-decoration: none;
+    color: #000000;
+    font-family: 'Forum', serif;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    padding: 17px 5px;
+    border-bottom: .5px solid #D21E8A;
+    transition: 0.3s;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+.categoria-menu:hover {
+    color: #D21E8A;
+    padding-left: 15px;
+}
+
+
+
+/* BARRA DE NAVEGACIÓN */
+.barra-navegacion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 65px;
+}
+
+/* BOTÓN DE MENÚ A LA IZQUIERDA */
+.boton-menu {
+    position: absolute;
+    left: 25px;
+    border: none;
+    padding: 5px;
+}
+
+.boton-menu i {
+    font-size: 35px;
+    color: black;
+}
+
+.boton-menu:hover i {
+    color: #D21E8A;
+}
+
+/* NAV EXACTAMENTE AL CENTRO */
+nav a {
+    
+    color: #000000;
+    padding: 10px;
+    text-decoration: none;
+    font-family: "Gilda Display", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 30px;
+}
+nav{
+    
+    padding: 10px;
+    text-align: center;
+    font-family: "Gilda Display", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 30px;
+}
+
+
+
+
+/* FOOTER RENACERÉ */
+
+.footer-renacere {
+    background-color: #F1F0EA;
+    color: #8F1748;
+    padding: 45px 6% 0;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.footer-superior {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+/* INFORMACIÓN LATERAL */
+
+.footer-info,
+.footer-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.footer-info {
+    text-align: left;
+}
+
+.footer-menu {
+    text-align: right;
+}
+
+.footer-info h3,
+.footer-menu h3 {
+    font-family: 'Gilda Display', serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.footer-info a,
+.footer-menu a {
+    color: #8F1748;
+    text-decoration: none;
+    font-family: 'Forum', serif;
+    font-size: 15px;
+    transition: opacity 0.3s ease;
+}
+
+.footer-info a:hover,
+.footer-menu a:hover {
+    opacity: 0.6;
+}
+
+/* CENTRO */
+
+.footer-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo img {
+    width: 165px;
+    height: auto;
+    display: block;
+}
+
+/* ICONOS CIRCULARES */
+
+.footer-iconos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.footer-iconos a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #000000;
+    color: #F1F0EA;
+    text-decoration: none;
+    font-size: 19px;
+    transition: all 0.3s ease;
+}
+
+.footer-iconos a:hover {
+    background-color: #D21E8A;
+    color: #F1F0EA;
+    transform: translateY(-4px);
+}
+
+/* DERECHOS RESERVADOS */
+
+.footer-renacere .footer-bottom {
+    border-top: 1px solid #cc9c9c;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.footer-renacere .footer-bottom p {
+    margin: 0;
+    color: #8F1748;
+    font-family: 'Forum', serif;
+    font-size: 13px;
+}
+.footer-iconos a img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .footer-renacere {
+        padding: 35px 20px 0;
+    }
+
+    .footer-superior {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-centro {
+        grid-row: 1;
+    }
+
+    .footer-info,
+    .footer-menu {
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-logo img {
+        width: 145px;
+    }
+
+    .footer-iconos {
+        gap: 10px;
+    }
+
+    .footer-iconos a {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+/* Todas las tarjetas */
+.card {
+    height: 100%;
+    width: 100%;
+    border: none;
+}
+
+/* Todas las imágenes */
+.card-img-top {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Contenido de las tarjetas */
+.card-body {
+    padding: 15px 0;
+}
+
+/* TALLAS */
+.talla-btn {
+    width: 50px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+}
+
+/* Al pasar el mouse */
+.btn-check:not(:checked) + .talla-btn:hover {
+    background-color: #D9D9D9 !important;
+    border-color: #D9D9D9 !important;
+    color: black !important;
+}
+
+/* Talla seleccionada */
+.btn-check:checked + .talla-btn {
+    background-color: #D21E8A !important;
+    border-color: #D21E8A !important;
+    color: white !important;
+}
+
+
+
+
+#carouselRenacere {
+    width: 350px;
+    height: 500px;
+    margin: 30px auto;
+    overflow: hidden;
+}
+
+#carouselRenacere img {
+    width: 100%;
+    height: 500px;
+    object-fit: contain;
+}
+
+#carouselRenacere {
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+}
+
+#carouselRenacere img {
+    width: 100%;
+    height: 650px;
+    object-fit: contain;
+}
+
+.tarjeta-texto {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: Left;
+    align-items: left;
+    text-align: left;
+    border: none;
+    background-color: transparent;
+}
+
+.tarjeta-texto .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+}
+
+
+
+.tarjeta-info {
+    border: none;
+    border-radius: 0;
+    background-color: #F1F0EA;
+    overflow: hidden;
+}
+
+.tarjeta-info img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+}
+
+.tarjeta-info .card-body {
+    padding: 30px;
+    text-align: center;
+}
+
+.tarjeta-info .card-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.tarjeta-info .card-text {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   DISEÑO RESPONSIVO RENACERÉ
+===================================== */
+
+/* IMÁGENES DE PRODUCTOS */
+.card-img-top {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* TABLETS */
+@media (max-width: 991px) {
+
+    main {
+        margin-left: 25px;
+        margin-right: 25px;
+        padding: 15px;
+    }
+
+    .encabezado {
+        padding: 15px;
+    }
+
+    .barra-principal {
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 110px;
+        height: auto;
+    }
+
+    .buscador {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .barra-principal > div:not(.iconos) {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .iconos {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 22px;
+        padding: 5px;
+    }
+
+    .card-img-top {
+        height: 320px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 576px) {
+
+    main {
+        margin: 0;
+        padding: 12px;
+    }
+
+    /* ENCABEZADO */
+    .encabezado {
+        display: block;
+        padding: 12px 10px;
+    }
+
+    .barra-principal {
+        height: auto;
+        display: grid;
+        grid-template-columns: 75px minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .logo img {
+        width: 75px;
+        height: auto;
+    }
+
+    /* BUSCADOR */
+    .barra-principal > div:not(.iconos) {
+        min-width: 0;
+    }
+
+    .buscador {
+        width: 100%;
+        margin: 0;
+    }
+
+    .buscador .form-control {
+        min-width: 0;
+        font-size: 11px;
+        padding: 5px 7px;
+    }
+
+    .buscador .btn {
+        padding: 4px 8px;
+    }
+
+    /* ICONOS */
+    .iconos {
+        gap: 9px;
+    }
+
+    .iconos a {
+        font-size: 17px;
+    }
+
+    /* MENÚ */
+    .barra-navegacion {
+        height: auto;
+        min-height: 50px;
+        padding: 5px 8px;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+
+    .boton-menu {
+        position: static;
+        padding: 3px;
+        flex-shrink: 0;
+    }
+
+    .boton-menu i {
+        font-size: 27px;
+    }
+
+    .menu-principal {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 3px;
+        font-size: 13px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 3px;
+    }
+
+    /* TÍTULO */
+    h1 {
+        font-size: 32px;
+        text-align: center;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    /* PRODUCTOS */
+    .card-img-top {
+        height: 220px;
+        object-fit: contain;
+    }
+
+    .card-body {
+        padding: 10px 0;
+    }
+
+    .card-title {
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .card-text {
+        font-size: 13px;
+    }
+
+    .card .btn {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 30px 20px 15px;
+        margin-top: 35px;
+    }
+
+    .footer-container {
+        gap: 20px;
+    }
+
+    .footer-bottom {
+        font-size: 11px;
+    }
+}
+
+/* IMAGEN PRINCIPAL DE INICIO */
+
+.imagen-inicio {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.imagen-inicio img {
+    display: block;
+    width: 100%;
+    max-width: 1677px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
