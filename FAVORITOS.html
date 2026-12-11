@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis favoritos | RENACERÉ</title>
+    <meta name="description" content="Encuentra tus prendas y accesorios favoritos de RENACERÉ.">
+    <meta name="author" content="RENACERÉ">
+    <meta name="robots" content="index, follow">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Gilda+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ESTILOS/estilos.css">
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header class="encabezado">
+    <div class="container-fluid px-4">
+        <div class="barra-principal">
+
+            <a href="INICIO.html" class="logo">
+                <img src="imagenes/logo_sinfondo.png" alt="RENACERÉ">
+            </a>
+
+            <div>
+                <form class="d-flex buscador" role="search" id="formularioBusqueda">
+                    <input
+                        class="form-control"
+                        type="search"
+                        id="buscadorProductos"
+                        placeholder="Buscar prendas..."
+                        aria-label="Buscar">
+
+                    <button class="btn btn-outline-dark" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="iconos">
+                <a href="perfil.html" aria-label="Perfil">
+                    <i class="bi bi-person"></i>
+                </a>
+
+                <a href="favoritos.html" aria-label="Favoritos">
+                    <i class="bi bi-heart"></i>
+                </a>
+
+                <a href="carrito.html" aria-label="Carrito">
+                    <i class="bi bi-bag"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<div class="barra-navegacion">
+
+    <button class="btn boton-menu" type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#menuCategorias"
+        aria-controls="menuCategorias"
+        aria-label="Abrir menú de categorías">
+
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav class="menu-principal">
+        <a href="INICIO.html">INICIO</a> |
+        <a href="TIENDA.html">TIENDA</a> |
+        <a href="COLECCIONES.html">COLECCIONES</a> |
+        <a href="NOSOTROS.html">NOSOTROS</a>
+    </nav>
+
+</div>
+
+<!-- MENÚ LATERAL -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuCategorias"
+     aria-labelledby="tituloMenuCategorias">
+
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="tituloMenuCategorias">RENACERÉ</h5>
+
+        <button type="button" class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Cerrar">
+        </button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <a href="CHAMARRAS.html" class="categoria-menu">CHAMARRAS</a>
+        <a href="PANTALONES.html" class="categoria-menu">PANTALONES</a>
+        <a href="BLUSAS.html" class="categoria-menu">BLUSAS</a>
+        <a href="ACCESORIOS.html" class="categoria-menu">ACCESORIOS</a>
+        <a href="BOLSAS.html" class="categoria-menu">BOLSAS</a>
+
+    </div>
+</div>
+
+<!-- FAVORITOS -->
+<div class="container my-5">
+
+    <h1 class="mb-4">MIS FAVORITOS</h1>
+
+    <div id="contenedorFavoritos" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+    </div>
+
+    <div id="mensajeVacio" class="text-center my-5" style="display: none;">
+        <h4>Aún no tienes favoritos</h4>
+        <p>Guarda las prendas y accesorios que más te gusten.</p>
+        <a href="TIENDA.html" class="btn btn-dark mt-2">
+            Explorar tienda
+        </a>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer footer-renacere">
+
+    <div class="footer-superior">
+
+        <!-- COLUMNA IZQUIERDA: CATEGORÍAS -->
+        <div class="footer-info">
+            <h3>CATEGORÍAS</h3>
+
+            <a href="CHAMARRAS.html">Chamarras</a>
+            <a href="PANTALONES.html">Pantalones</a>
+            <a href="BLUSAS.html">Blusas</a>
+            <a href="ACCESORIOS.html">Accesorios</a>
+            <a href="BOLSAS.html">Bolsas</a>
+        </div>
+
+        <!-- CENTRO: LOGO E ICONOS -->
+        <div class="footer-centro">
+
+            <a href="index.html" class="footer-logo">
+                <img src="imagenes/logo_sinfondo.png" alt="RENACERÉ">
+            </a>
+
+            <div class="footer-iconos">
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Altavista+95+Ciudad+de+Mexico"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Google Maps">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </a>
+
+                <a href="https://wa.me/525536544180"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="WhatsApp">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+
+                <a href="https://www.instagram.com/renacere.mx?obrf=MWt5ZTRndnZtNDBvbw=="
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="TikTok">
+                    <i class="bi bi-tiktok"></i>
+                </a>
+
+                <a href="mailto:contacto@renacere.com"
+                   aria-label="Gmail">
+                    <img src="https://cdn.simpleicons.org/gmail/FFFFFF"
+                    alt="Gmail">   
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: EXPLORA -->
+        <div class="footer-menu">
+            <h3>EXPLORA</h3>
+
+            <a href="index.html">Inicio</a>
+            <a href="TIENDA.html">Tienda</a>
+            <a href="COLECCIONES.html">Colecciones</a>
+            <a href="NOSOTROS.html">Nosotros</a>
+        </div>
+
+    </div>
+
+    <!-- DERECHOS RESERVADOS -->
+    <div class="footer-bottom">
+        <p>© 2026 RENACERÉ. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+
+
+<!-- FUNCIONES DE FAVORITOS -->
+<script>
+
+function mostrarFavoritos() {
+
+    const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+
+    const contenedor = document.getElementById("contenedorFavoritos");
+    const mensaje = document.getElementById("mensajeVacio");
+
+    contenedor.innerHTML = "";
+
+    if (favoritos.length === 0) {
+        mensaje.style.display = "block";
+        return;
+    }
+
+    mensaje.style.display = "none";
+
+    favoritos.forEach((producto, indice) => {
+
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "col";
+
+        tarjeta.innerHTML = `
+            <div class="card h-100 border-0">
+
+                <img
+                    src="${producto.imagen}"
+                    class="card-img-top"
+                    alt="${producto.nombre}"
+                    style="object-fit: cover;">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">${producto.nombre}</h5>
+
+                    <p class="card-text">$${Number(producto.precio).toLocaleString("es-MX")} MXN</p>
+
+                    <a href="${producto.pagina}" class="btn btn-dark w-100 mb-2">
+                        Ver producto
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-dark w-100"
+                        onclick="quitarFavorito(${indice})">
+                        ♥ Quitar de favoritos
+                    </button>
+
+                </div>
+            </div>
+        `;
+
+        contenedor.appendChild(tarjeta);
+
+    });
+
+}
+
+function quitarFavorito(indice) {
+
+    let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+
+    favoritos.splice(indice, 1);
+
+    localStorage.setItem("favoritos", JSON.stringify(favoritos));
+
+    mostrarFavoritos();
+
+}
+
+document.addEventListener("DOMContentLoaded", mostrarFavoritos);
+
+</script>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

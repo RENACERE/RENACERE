@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi carrito | RENACERÉ</title>
+    <meta name="description" content="Consulta los productos que agregaste a tu carrito de RENACERÉ.">
+    <meta name="author" content="RENACERÉ">
+    <meta name="robots" content="index, follow">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Gilda+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ESTILOS/estilos.css">
+
+    <style>
+        .producto-carrito {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .imagen-carrito {
+            width: 150px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .informacion-carrito {
+            flex: 1;
+        }
+
+        .informacion-carrito h5 {
+            margin-bottom: 12px;
+        }
+
+        .informacion-carrito p {
+            margin-bottom: 7px;
+        }
+
+        .acciones-carrito {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 160px;
+        }
+
+        .formulario-envio {
+            max-width: 850px;
+            margin: 50px auto 20px;
+        }
+
+        .formulario-envio .form-control,
+        .formulario-envio .form-select {
+            border-radius: 0;
+            padding: 11px;
+        }
+
+        .formulario-envio label {
+            margin-bottom: 7px;
+        }
+
+        #mensajePedido {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 576px) {
+            .producto-carrito {
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .imagen-carrito {
+                width: 105px;
+                height: 135px;
+            }
+
+            .acciones-carrito {
+                min-width: 0;
+            }
+
+            .acciones-carrito .btn {
+                font-size: 12px;
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header class="encabezado">
+    <div class="container-fluid px-4">
+        <div class="barra-principal">
+
+            <a href="INICIO.html" class="logo">
+                <img src="imagenes/logo_sinfondo.png" alt="RENACERÉ">
+            </a>
+
+            <div>
+                <form class="d-flex buscador" role="search" id="formularioBusqueda">
+                    <input
+                        class="form-control"
+                        type="search"
+                        id="buscadorProductos"
+                        placeholder="Buscar prendas..."
+                        aria-label="Buscar">
+
+                    <button class="btn btn-outline-dark" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="iconos">
+                <a href="perfil.html" aria-label="Perfil">
+                    <i class="bi bi-person"></i>
+                </a>
+
+                <a href="favoritos.html" aria-label="Favoritos">
+                    <i class="bi bi-heart"></i>
+                </a>
+
+                <a href="carrito.html" aria-label="Carrito">
+                    <i class="bi bi-bag"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<div class="barra-navegacion">
+
+    <button class="btn boton-menu" type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#menuCategorias"
+        aria-controls="menuCategorias"
+        aria-label="Abrir menú de categorías">
+
+        <i class="bi bi-list"></i>
+    </button>
+
+    <nav class="menu-principal">
+        <a href="INICIO.html">INICIO</a> |
+        <a href="TIENDA.html">TIENDA</a> |
+        <a href="COLECCIONES.html">COLECCIONES</a> |
+        <a href="NOSOTROS.html">NOSOTROS</a>
+    </nav>
+
+</div>
+
+<!-- MENÚ LATERAL -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuCategorias"
+     aria-labelledby="tituloMenuCategorias">
+
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="tituloMenuCategorias">RENACERÉ</h5>
+
+        <button type="button" class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Cerrar">
+        </button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <a href="CHAMARRAS.html" class="categoria-menu">CHAMARRAS</a>
+        <a href="PANTALONES.html" class="categoria-menu">PANTALONES</a>
+        <a href="BLUSAS.html" class="categoria-menu">BLUSAS</a>
+        <a href="ACCESORIOS.html" class="categoria-menu">ACCESORIOS</a>
+        <a href="BOLSAS.html" class="categoria-menu">BOLSAS</a>
+
+    </div>
+</div>
+
+<!-- CARRITO -->
+<div class="container my-5">
+
+    <h1 class="mb-4">MI CARRITO</h1>
+
+    <div id="contenedorCarrito"></div>
+
+    <!-- TOTAL -->
+    <div id="resumenCompra" class="mt-4 text-end" style="display: none;">
+        <h4 id="totalCompra">Total: $0 MXN</h4>
+    </div>
+
+    <!-- FORMULARIO DE ENVÍO -->
+    <div id="seccionEnvio" class="formulario-envio" style="display: none;">
+
+        <hr class="my-5">
+
+        <h2 class="mb-4">DATOS DE ENVÍO</h2>
+
+        <form id="formularioEnvio"
+              action="https://formspree.io/f/xkjboaaz"
+              method="POST">
+
+            <!-- DATOS PARA FORMSPREE -->
+            <input type="hidden" name="_subject" value="Nuevo pedido - RENACERÉ">
+            <input type="hidden" name="Productos del pedido" id="resumenProductos">
+            <input type="hidden" name="Total de compra" id="totalPedido">
+
+            <div class="row g-3">
+
+                <div class="col-12">
+                    <label for="nombreCompleto" class="form-label">
+                        Nombre completo
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="nombreCompleto" name="Nombre completo" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="correoEnvio" class="form-label">
+                        Correo electrónico
+                    </label>
+
+                    <input type="email" class="form-control"
+                        id="correoEnvio" name="email" required>
+                </div>
+
+                <div class="col-md-8">
+                    <label for="calle" class="form-label">
+                        Calle
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="calle" name="Calle" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="numeroExterior" class="form-label">
+                        Número exterior
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="numeroExterior" name="Número exterior" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="numeroInterior" class="form-label">
+                        Número interior
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="numeroInterior" name="Número interior">
+                </div>
+
+                <div class="col-md-8">
+                    <label for="colonia" class="form-label">
+                        Colonia
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="colonia" name="Colonia" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="codigoPostal" class="form-label">
+                        Código postal
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="codigoPostal" name="Código postal"
+                        maxlength="5" pattern="[0-9]{5}" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="ciudad" class="form-label">
+                        Ciudad
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="ciudad" name="Ciudad" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="estado" class="form-label">
+                        Estado
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="estado" name="Estado" required>
+                </div>
+
+                <div class="col-12 mt-5">
+                    <h2 class="mb-4">MÉTODO DE PAGO</h2>
+                </div>
+
+                <div class="col-12">
+
+                    <label class="form-label d-block mb-3">
+                        Selecciona tu método de pago
+                    </label>
+
+                    <div class="row g-3">
+
+                        <div class="col-6 col-md-3">
+                            <input type="radio" class="btn-check"
+                                name="metodoPago" id="visa"
+                                value="Visa" required>
+
+                            <label class="btn btn-outline-dark w-100 p-3"
+                                for="visa">
+                                <img src="https://cdn.simpleicons.org/visa/1A1F71"
+                                    alt="Visa"
+                                    style="width: 75px; height: 40px; object-fit: contain;">
+                            </label>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <input type="radio" class="btn-check"
+                                name="metodoPago" id="americanExpress"
+                                value="American Express">
+
+                            <label class="btn btn-outline-dark w-100 p-3"
+                                for="americanExpress">
+                                <img src="https://cdn.simpleicons.org/americanexpress/016FD0"
+                                    alt="American Express"
+                                    style="width: 75px; height: 40px; object-fit: contain;">
+                            </label>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <input type="radio" class="btn-check"
+                                name="metodoPago" id="paypal"
+                                value="PayPal">
+
+                            <label class="btn btn-outline-dark w-100 p-3"
+                                for="paypal">
+                                <img src="https://cdn.simpleicons.org/paypal/003087"
+                                    alt="PayPal"
+                                    style="width: 75px; height: 40px; object-fit: contain;">
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+                    <label for="titular" class="form-label">
+                        Nombre del titular
+                    </label>
+
+                    <input type="text" class="form-control"
+                        id="titular" name="Nombre del titular" required
+                        placeholder="Nombre del titular del medio de pago">
+                </div>
+
+            </div>
+
+            <div class="text-end mt-4">
+                <button type="submit" id="botonPedido" class="btn btn-dark px-5">
+                    CONTINUAR
+                </button>
+            </div>
+
+            <p id="mensajePedido" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+    <!-- CARRITO VACÍO -->
+    <div id="mensajeVacio" class="text-center my-5" style="display: none;">
+
+        <h4>Tu carrito está vacío</h4>
+
+        <p>Descubre nuestras prendas y accesorios.</p>
+
+        <a href="TIENDA.html" class="btn btn-dark mt-2">
+            Explorar tienda
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer footer-renacere">
+
+    <div class="footer-superior">
+
+        <div class="footer-info">
+            <h3>CATEGORÍAS</h3>
+
+            <a href="CHAMARRAS.html">Chamarras</a>
+            <a href="PANTALONES.html">Pantalones</a>
+            <a href="BLUSAS.html">Blusas</a>
+            <a href="ACCESORIOS.html">Accesorios</a>
+            <a href="BOLSAS.html">Bolsas</a>
+        </div>
+
+        <div class="footer-centro">
+
+            <a href="index.html" class="footer-logo">
+                <img src="imagenes/logo_sinfondo.png" alt="RENACERÉ">
+            </a>
+
+            <div class="footer-iconos">
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Altavista+95+Ciudad+de+Mexico"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Google Maps">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </a>
+
+                <a href="https://wa.me/525536544180"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="WhatsApp">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+
+                <a href="https://www.instagram.com/renacere.mx?obrf=MWt5ZTRndnZtNDBvbw=="
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="TikTok">
+                    <i class="bi bi-tiktok"></i>
+                </a>
+
+                <a href="mailto:contacto@renacere.com"
+                   aria-label="Gmail">
+                    <img src="https://cdn.simpleicons.org/gmail/FFFFFF"
+                    alt="Gmail">
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-menu">
+            <h3>EXPLORA</h3>
+
+            <a href="index.html">Inicio</a>
+            <a href="TIENDA.html">Tienda</a>
+            <a href="COLECCIONES.html">Colecciones</a>
+            <a href="NOSOTROS.html">Nosotros</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 RENACERÉ. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+
+<!-- FUNCIONES DEL CARRITO -->
+<script>
+
+function mostrarCarrito() {
+
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    const contenedor = document.getElementById("contenedorCarrito");
+    const mensaje = document.getElementById("mensajeVacio");
+    const resumen = document.getElementById("resumenCompra");
+    const totalCompra = document.getElementById("totalCompra");
+    const seccionEnvio = document.getElementById("seccionEnvio");
+
+    contenedor.innerHTML = "";
+
+    let total = 0;
+
+    if (carrito.length === 0) {
+
+        mensaje.style.display = "block";
+        resumen.style.display = "none";
+        seccionEnvio.style.display = "none";
+
+        return;
+    }
+
+    mensaje.style.display = "none";
+    resumen.style.display = "block";
+    seccionEnvio.style.display = "block";
+
+    carrito.forEach((producto, indice) => {
+
+        const cantidad = Number(producto.cantidad) || 1;
+        const precio = Number(producto.precio) || 0;
+        const subtotal = precio * cantidad;
+
+        total += subtotal;
+
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "producto-carrito";
+
+        tarjeta.innerHTML = `
+            <img
+                src="${producto.imagen}"
+                class="imagen-carrito"
+                alt="${producto.nombre}">
+
+            <div class="informacion-carrito">
+
+                <h5>${producto.nombre}</h5>
+
+                <p>Precio: $${precio.toLocaleString("es-MX")} MXN</p>
+
+                <p>Talla: ${producto.talla || "Única"}</p>
+
+                <p>Cantidad: ${cantidad}</p>
+
+                <p><strong>Subtotal: $${subtotal.toLocaleString("es-MX")} MXN</strong></p>
+
+            </div>
+
+            <div class="acciones-carrito">
+
+                <a href="${producto.pagina}" class="btn btn-dark">
+                    Ver producto
+                </a>
+
+                <button
+                    type="button"
+                    class="btn btn-outline-dark"
+                    onclick="quitarDelCarrito(${indice})">
+                    Quitar
+                </button>
+
+            </div>
+        `;
+
+        contenedor.appendChild(tarjeta);
+
+    });
+
+    totalCompra.textContent =
+        "Total: $" + total.toLocaleString("es-MX") + " MXN";
+
+}
+
+function quitarDelCarrito(indice) {
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    carrito.splice(indice, 1);
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    mostrarCarrito();
+
+}
+
+// ENVÍO DEL PEDIDO A FORMSPREE
+document.getElementById("formularioEnvio").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const formulario = this;
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    const mensaje = document.getElementById("mensajePedido");
+    const boton = document.getElementById("botonPedido");
+
+    if (carrito.length === 0) {
+
+        mensaje.textContent = "Tu carrito está vacío.";
+        mensaje.style.color = "red";
+
+        return;
+    }
+
+    // Preparar resumen de productos
+    let total = 0;
+
+    const productosTexto = carrito.map(producto => {
+
+        const cantidad = Number(producto.cantidad) || 1;
+        const precio = Number(producto.precio) || 0;
+        const subtotal = precio * cantidad;
+
+        total += subtotal;
+
+        return (
+            producto.nombre +
+            " | Talla: " + (producto.talla || "Única") +
+            " | Cantidad: " + cantidad +
+            " | Precio: $" + precio.toLocaleString("es-MX") +
+            " | Subtotal: $" + subtotal.toLocaleString("es-MX")
+        );
+
+    }).join("\n");
+
+    document.getElementById("resumenProductos").value = productosTexto;
+
+    document.getElementById("totalPedido").value =
+        "$" + total.toLocaleString("es-MX") + " MXN";
+
+    // Enviar información a Formspree
+    boton.disabled = true;
+    boton.textContent = "ENVIANDO...";
+
+    mensaje.textContent = "";
+
+    try {
+
+        const respuesta = await fetch(formulario.action, {
+            method: "POST",
+            body: new FormData(formulario),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (respuesta.ok) {
+
+            localStorage.removeItem("carrito");
+
+            document.getElementById("contenedorCarrito").innerHTML = "";
+            document.getElementById("resumenCompra").style.display = "none";
+
+            mensaje.textContent = "¡Gracias por tu pedido! Hemos recibido tus datos correctamente.";
+            mensaje.style.color = "green";
+
+            formulario.reset();
+
+            boton.textContent = "PEDIDO ENVIADO";
+
+        } else {
+
+            mensaje.textContent = "No se pudo enviar tu pedido. Inténtalo nuevamente.";
+            mensaje.style.color = "red";
+
+            boton.disabled = false;
+            boton.textContent = "CONTINUAR";
+
+        }
+
+    } catch (error) {
+
+        mensaje.textContent = "Ocurrió un problema de conexión. Inténtalo nuevamente.";
+        mensaje.style.color = "red";
+
+        boton.disabled = false;
+        boton.textContent = "CONTINUAR";
+
+    }
+
+}
+
+);
+
+document.addEventListener("DOMContentLoaded", mostrarCarrito);
+
+</script>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
